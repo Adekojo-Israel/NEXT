@@ -1,0 +1,44 @@
+# NEXT — QA REPORT v16.0.0 (Comprehensive Platform Expansion: Learn · Health · Civic · Workforce · Economy)
+
+**Date:** 2026-12-20 (Africa/Lagos) · **Baseline:** v15.8.0 verified before editing — workspace was byte-identical to `NEXT-v15.8.0-Integrated-AI-Learning-Experience.zip` (sha256 `04e1f958…5e215`); a separate rollback copy is preserved at `/home/user/NEXT-v15.8.0-baseline/` and the frozen ZIP remains in `/home/user/`.
+
+## What shipped in v16.0.0
+- **NEXT Workforce** (`src/workforce.js`, new): worker + project-owner profiles (individuals, registered companies, NGOs, startups, associations, public institutions — no org-size restriction); full project workflow (create/edit/delete, draft→published→paused→closed/cancelled, deadlines→expired, category, location, onsite/remote/hybrid, 10 employment types incl. clearly separated volunteering, compensation amount/currency/arrangement **always shown when supplied and always labelled as a text arrangement — NEXT never processes payments**, openings, responsibilities, required skills, qualifications, start/end dates); complete application lifecycle (submitted → under review → shortlisted → interview/assessment → offer → accepted/declined → onboarding → in progress → completed, plus rejected/withdrawn/cancelled/expired) with the same status visible to both sides; milestones with evidence notes; search + filters (text/category/location/arrangement/type/paid); **deterministic, explainable matching** (per-reason list, disclaimer "not an AI assessment, not a validated ranking, never a hiring decision"); trust & safety (report listing/worker with reason categories incl. fraud, exploitation/minors, inappropriate contact; moderation statuses; local audit history for sensitive actions; verification labels — the UI can only ever set **Unverified** or **Verification pending**, "verified" is deliberately not even an option); AI description drafting and skill suggestions **only through the existing authenticated `next-ai` Edge Function** with strict validation and clearly labelled deterministic fallbacks.
+- **NEXT Economy** (`src/economy.js`, new): five-pillar journey cards, live opportunity board (paid/volunteer badges + counts), skills→income pathways (explicitly "guidance, not guarantees"), community-needs→project creation (demo needs labelled DEMO), sample service providers (DEMO-labelled) with a link to the existing Health access module.
+- **Shared professional profile** (new `profile` page in workforce.js): skills catalogue with honest evidence labels (self-declared / evidence submitted / demonstrated in NEXT Learn / demonstrated through a completed project), education/experience/portfolio, worker preferences, owner profile, JSON export/import — all device-local.
+- **Pillar connections:** NEXT Learn session results have "👤 Add to my professional profile" (recorded as `demonstrated-learn` evidence); Economy prefills a new project from a community need; Health/Civic/Community modules are linked from the Economy pillar cards but **not modified**.
+- Navigation gains a "PLATFORM PILLARS · v16" group (Workforce / Economy / My profile); footer `Version 16.0.0`.
+
+## Changed files (vs v15.8.0 baseline)
+New: `src/workforce.js`, `src/economy.js`, `docs/MIGRATION-PROPOSAL-v16-workforce.md`, `demo/screenshots/19–25-*.png`, `QA-REPORT-v16.0.0.md`.
+Edited: `index.html` (nav + loader + version), `src/app.js` (pageTitles + views entries only), `src/learn.js` (version + add-to-profile button/handler), `src/styles.css` (additive), `qa/integration-qa.py`, `qa/v15-integration-crosscheck.js` (version pins), `README.md` (changelog).
+**Unchanged (verified by diff against the preserved baseline):** `src/backend-config.js`, `src/auth.js`, `src/cloud.js`, `supabase/functions/next-ai/index.ts`, and **all of `supabase/` (30 migrations, RLS, functions)**. No SQL run, no schema change, no deployment, no service-role credentials, no new dependencies, still a vanilla-JS SPA.
+
+## Test results
+### LIVE / AUTOMATED (executed in real Chromium against the served app)
+- **New v16.0.0 suite (`v160_qa.py`): 49/49 PASS** — nav present + v15.8.0 nav intact; workforce tabs; 3 DEMO-labelled listings; PAID/VOLUNTEER badges; compensation shown; deterministic match with reasons + disclaimer; filters (incl. paid-only); **XSS payload in the search box escaped** (no injected element); apply → submitted → owner advances to under review/shortlisted/interview/offer → worker accepts → starts work → completes → status `completed` + `demonstrated-project` evidence added to profile + audit entries written; new project form has all 18 required fields; draft saved with escaped title; publish → appears in Opportunities with VOLUNTEER badge; signed-out AI draft/skill buttons produce **labelled built-in fallbacks ("NOT AI-written" / "NOT AI-suggested")**; trust page (verification default Unverified, request → pending only, report → open status, audit table); profile save + skill (self-declared); state persists across reload; Learn session completes and "Add to my professional profile" lands as `demonstrated-learn` evidence; Economy page (5 pillar cards, honest counts, 3 DEMO needs, need→project prefill routing); no horizontal overflow desktop; mobile 390px: all four pages render without overflow, tabs usable, sidebar nav to Workforce works; zero unexpected console/page errors everywhere.
+- **v15.8.0 regression (all re-run, all green):** `v180_qa.py` 54/54 (version pins updated to 16.0.0), learn_smoke 52/52, learn_nav 8/8, learn_matrix 64/64, ai_quiz 26/26, practice 23/23, explain 26/26, journey 30/30, journey_e2e 29/29, learn_cloud 28/28, visual 86/86, live_verify **8/8 LIVE**; `qa/*.js` 18/18 ALL PASS; `qa/integration-qa.py` **375/375**; `qa/v15-integration-crosscheck.js` ALL PASS; `node --check` on all `src/*.js` + `qa/*.js` OK. (No `package.json` exists, so `npm run check/build` are NOT APPLICABLE; `node --check` + the qa suites are the project's gates.)
+- **LIVE security (unchanged, re-confirmed):** anon `learning_records` read/write → 42501; `next-ai` without user JWT → 401; signed-out AI features use labelled fallbacks; no service-role material in any served JS.
+- Screenshots `demo/screenshots/19–25` captured from the real app (Workforce opportunities with DEMO badges + match reasons, project detail, professional profile, Economy pillars, Trust & safety, mobile Workforce/Economy at 390px).
+
+### MOCKED
+- None of the reported results are mocked. (The older AI-quiz harnesses still use their pre-existing mock-invoke technique for unit-style flows, exactly as in v15.8.0; nothing from them is presented as live here.)
+
+### BLOCKED (exact blocker + next requirement)
+- **Authenticated cloud persistence for Workforce/Economy** (multi-device profiles, projects, applications): requires new RLS-protected tables. Blocker: rule 9 forbids schema/migration changes without explicit approval. Next requirement: owner approves `docs/MIGRATION-PROPOSAL-v16-workforce.md` (exact tables, RLS, indexes, rollback, verification queries included; NOT executed). Until then all workforce data is device-local and labelled.
+- **Authenticated AI drafting/skill suggestions as a signed-in user**: same credential blocker as v15.8.0 (no owner-provided test account). The signed-out labelled-fallback path is verified; the edge-call path is code-identical to the verified v15.8.0 AI features.
+- **Real community reports flowing into Economy**: requires read access to cloud community tables; blocked with the migration approval above.
+
+### NOT VERIFIED
+- Actual decoded video playback and audible speech (headless environment; carried over from v15.8.0).
+- Any real employment, placement, payment, verification or government integration — none exists and none is claimed. Demo records are labelled DEMO everywhere they appear.
+
+## Defects found and fixed during this release
+1. "Start work" button only appeared at status `onboarding`, but accepting an offer sets `accepted` — the lifecycle stalled. Fixed (button now appears for `accepted`/`onboarding`); re-verified 49/49.
+2. `aiSuggestSkills` wrote its status note into a DOM node detached by a preceding `render()` — the fallback label never appeared. Fixed by re-querying after render; re-verified.
+
+## Honesty guarantees
+Demo data labelled; compensation never hidden when supplied; no payment processing claimed; verification never granted by a form; matching labelled deterministic; AI vs fallback always labelled; no fake stats/testimonials; no discriminatory or automated hiring decisions (matching is advisory only).
+
+## Package
+`NEXT-v16.0.0-Platform-Expansion.zip` — byte-identical copy of `NEXT/`; sha256 in `SHA256SUMS-v16.0.0.txt`; `unzip -t` clean; fresh-extract diff-identical + browser smoke PASS. Nothing deployed; no public URL claimed. Rollback: `/home/user/NEXT-v15.8.0-baseline/` + the frozen v15.8.0 ZIP.

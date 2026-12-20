@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <meta name="description" content="NEXT — Nigeria-first evidence and action platform prototype.">
+  <title>NEXT — Connecting People, Opportunities and Solutions</title>
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <a class="next-skip-link" href="#content">Skip to main content</a>
+  <div class="next-feather-intro" aria-hidden="true"><span class="feather feather-ns">✦</span><span class="feather feather-we">✧</span></div>
+  <div class="next-toast" id="nextToast" role="status" aria-live="polite"></div>
+  <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation"></button>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <button class="sidebar-collapse" id="sidebarCollapse" aria-label="Collapse sidebar" title="Collapse sidebar">⇤</button>
+      <a class="brand" href="#overview" aria-label="NEXT home">
+        <span class="brand-mark">N</span><span>NEXT</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <div class="nav-group"><span class="nav-group-title">HOME</span>
+          <button class="nav-item active" data-page="overview"><span>▦</span> Overview</button>
+        </div>
+        <div class="nav-group"><span class="nav-group-title">COMMUNITY</span>
+          <button class="nav-item" data-page="community"><span>⌖</span> Community</button>
+          <button class="nav-item" data-page="voice"><span>🗳</span> Community Voice</button>
+          <button class="nav-item" data-page="projects"><span>🗂</span> Public projects</button>
+          <!-- v15.0.1: the dedicated Incidents navigation entry was removed from the user-facing shell.
+               The Incident map (data-page="map") and Track a report (data-page="tracking") remain fully functional,
+               and deep links to an incident still work. Database tables and migrations 0028 are untouched. -->
+          <button class="nav-item" data-page="notifications"><span>♧</span> Notifications</button>
+          <button class="nav-item" data-page="map"><span>◎</span> Incident map</button>
+          <button class="nav-item" data-page="tracking"><span>◷</span> Track a report</button>
+        </div>
+        <details class="nav-more"><summary>More tools <span>＋</span></summary>
+          <div class="nav-group nav-group-more">
+            <button class="nav-item" data-page="moderation"><span>☷</span> Moderation & updates</button>
+            <button class="nav-item" data-page="analytics"><span>▥</span> Analytics</button>
+            <button class="nav-item" data-page="communityInsights"><span>✧</span> Community insights</button>
+            <button class="nav-item" data-page="communityValidation"><span>✓</span> Workflow validation</button>
+            <button class="nav-item" data-page="team"><span>♙</span> Team operations</button>
+            <button class="nav-item" data-page="intelligence"><span>⌁</span> Incident intelligence</button>
+            <button class="nav-item" data-page="investigation"><span>⌕</span> Evidence review</button>
+            <button class="nav-item" data-page="response"><span>✓</span> Field response</button>
+          </div>
+        </details>
+        <div class="nav-group"><span class="nav-group-title">LEARNING & HEALTH</span>
+          <button class="nav-item" data-page="learning" title="NEXT Learn"><span>🎓</span> NEXT Learn</button>
+          <button class="nav-item" data-page="tutorials" title="NEXT Learn tutorials"><span>▷</span> Learn tutorials</button>
+          <button class="nav-item" data-page="health"><span>✚</span> Health access</button>
+          <button class="nav-item" data-page="healthValidation"><span>✓</span> Health verification</button>
+          <button class="nav-item" data-page="providerInbox"><span>✉</span> Provider inbox</button>
+          <button class="nav-item" data-page="providerResponses"><span>↩</span> Provider responses</button>
+          <button class="nav-item" data-page="serviceConnect"><span>↗</span> Service connect</button>
+        </div>
+        <div class="nav-group"><span class="nav-group-title">NEXT PLATFORM</span>
+          <button class="nav-item" data-page="serviceCentre" title="NEXT Service — inbox, report tracking, service centre"><span>✉</span> NEXT Service</button>
+          <button class="nav-item" data-page="workforce" title="NEXT Workforce — jobs, projects, applications"><span>💼</span> Workforce</button>
+          <button class="nav-item" data-page="economy" title="NEXT Economy — opportunities and services"><span>⛁</span> Economy</button>
+          <button class="nav-item" data-page="profile" title="My professional profile (shared across pillars)"><span>👤</span> My profile</button>
+        </div>
+        <div class="nav-group"><span class="nav-group-title">ACCOUNT</span>
+          <button class="nav-item" data-page="settings"><span>⚙</span> Settings</button>
+        </div>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="profile-mini"><div class="avatar">N</div><div><strong>NEXT Demo</strong><small>Prototype profile · not signed in</small></div></div>
+        
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+        <div><div class="eyebrow">NIGERIA · <span id="today"></span></div><h1 id="pageTitle">Evidence into action.</h1></div>
+        <div class="top-actions"><button class="next-tour-launch" id="nextTourLaunch" type="button" aria-haspopup="dialog">Take a tour</button><button class="next-global-search-trigger" id="openGlobalSearch" type="button" aria-haspopup="dialog" aria-controls="nextGlobalSearch"><span aria-hidden="true">⌕</span><span class="search-trigger-label">Search NEXT</span><kbd>Ctrl K</kbd></button><div class="top-avatar">N</div></div>
+      </header>
+      <section class="content" id="content" aria-live="polite" tabindex="-1" aria-label="Main content"></section>
+      <dialog class="next-global-search" id="nextGlobalSearch" aria-labelledby="globalSearchTitle">
+        <div class="next-global-search-head"><div><span class="next-search-eyebrow">SEARCH ACROSS NEXT</span><h2 id="globalSearchTitle">What are you looking for?</h2><p>Find reports, community updates, lessons, learning records and pharmacy listings available in this NEXT session.</p></div><button type="button" class="next-search-close" id="closeGlobalSearch" aria-label="Close search">×</button></div>
+        <label class="next-global-search-box"><span aria-hidden="true">⌕</span><input id="globalSearchInput" type="search" autocomplete="off" placeholder="Search anything in NEXT…" aria-label="Search all NEXT modules"><kbd>ESC</kbd></label>
+        <div class="next-search-scope"><span>SEARCHING</span><b>Community</b><b>Learning</b><b>Tutorials</b><b>Health Access</b></div>
+        <div id="globalSearchResults" class="next-global-search-results" aria-live="polite"><div class="next-search-welcome"><span>⌕</span><strong>Search across your NEXT space</strong><p>Try a report reference, subject, lesson title, pharmacy or location.</p></div></div>
+        <div class="next-global-search-foot"><span>Results reflect records currently available to this device and signed-in session.</span><span>Enter to open the first result</span></div>
+      </dialog>
+      <footer class="footer"><span>NEXT · Version 16.2.6</span><span>Development prototype · Sample pharmacy data is fictional</span></footer>
+    </main>
+  </div>
+  <!-- v15.0.0 hotfix: load the backend config BEFORE the app so no module can observe
+       an undefined NEXT_BACKEND_CONFIG (deterministic init order; modules below are still
+       awaited sequentially, so cloud init can never race UI init). -->
+  <script src="./src/backend-config.js"></script>
+  <!-- v16.1.0: generic 8-character reference module, loaded before app.js -->
+  <!-- v16.2.0/v16.2.1/v16.2.2/v16.2.3: workforce cloud data layer (anon-key client + migration-0030 RPCs only; LOCAL fallback preserved) -->
+  <script src="./src/refs.js"></script>
+  <script src="./src/app.js"></script>
+  <script>
+    // Load the UMD browser build and verify the global export before continuing.
+    // A successful HTTP load is not enough: some package entry points are ESM
+    // and do not create window.supabase.
+    (async function loadNextCloudModules(){
+      const sdkUrls = [
+        'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js',
+        'https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js'
+      ];
+      const loadScript = (src) => new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = src; script.async = true;
+        script.onload = () => window.supabase?.createClient
+          ? resolve(true)
+          : reject(new Error('SDK loaded but did not expose window.supabase.createClient: ' + src));
+        script.onerror = () => reject(new Error('Could not load ' + src));
+        document.head.appendChild(script);
+      });
+      if (!window.supabase?.createClient) {
+        const failures = [];
+        for (const url of sdkUrls) {
+          try { await loadScript(url); break; }
+          catch (error) { failures.push(error); }
+        }
+        if (!window.supabase?.createClient) {
+          window.NEXT_CLOUD_SDK_ERROR = 'NEXT could not initialize the Supabase browser SDK. ' + failures.map(e=>e.message).join(' | ');
+          console.error(window.NEXT_CLOUD_SDK_ERROR);
+        }
+      }
+      for (const src of ['./src/auth.js','./src/next-ai.js','./src/cloud.js','./src/notifications.js','./src/provider-inbox.js','./src/provider-response-review.js','./src/community-voice.js','./src/ai-intelligence.js','./src/project-tracking.js','./src/learn.js','./src/learn-video.js','./src/next-buddy.js','./src/skeletons.js','./src/workforce-cloud.js','./src/workforce.js','./src/economy.js','./src/service-centre.js','./src/tour.js']) {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement('script'); script.src = src;
+          script.onload = resolve; script.onerror = () => reject(new Error('Could not load NEXT module: ' + src));
+          document.body.appendChild(script);
+        });
+      }
+      window.dispatchEvent(new CustomEvent('next:cloud-modules-ready', {detail:{enabled:!!window.NEXTCloud?.enabled, sdkReady:!!window.supabase?.createClient, sdkError:window.NEXT_CLOUD_SDK_ERROR||null}}));
+      if (!window.NEXTCloud?.enabled) console.error('NEXT cloud client is inactive. SDK ready:',!!window.supabase?.createClient,'Backend config present:',!!window.NEXT_BACKEND_CONFIG?.supabaseUrl,!!window.NEXT_BACKEND_CONFIG?.supabaseAnonKey);
+    })().catch(error => { window.NEXT_CLOUD_BOOT_ERROR = error.message; console.error('NEXT cloud bootstrap failed:',error); });
+  </script>
+</body>
+</html>
